@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug-only network security policy.
+
+  This file overrides the main (release-safe) network_security_config.xml for
+  debug builds only. It trusts user-installed CAs (the mkcert root CA) so the
+  Samsung test phone can verify the local HTTPS reverse proxy certificate.
+
+  - Cleartext is still NOT permitted (no blanket cleartext, no HTTP fallback).
+  - TLS errors are still NOT bypassed.
+  - Only user-installed CAs are additionally trusted in debug builds; the
+    system CAs remain trusted.
+  - This file is never included in release builds (src/debug/ source set).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <!-- System CAs (always trusted) -->
+            <certificates src="system" />
+            <!-- User-installed CAs: the mkcert root CA installed on the test
+                 phone. Debug builds only. -->
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+    <!-- Debug-only: allow cleartext to a specific LAN test origin if the
+         developer explicitly needs it. HTTPS is strongly preferred and required
+         for camera/location in the next milestone. -->
+    <!--
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">192.168.111.111</domain>
+    </domain-config>
+    -->
+</network-security-config>

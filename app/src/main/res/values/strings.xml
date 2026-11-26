@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Employee Attendance</string>
+    <string name="retry">Retry</string>
+    <string name="error_connection_failed">Cannot reach the attendance server. Check your connection and try again.</string>
+    <string name="error_server_error">The server returned an error. Please try again later.</string>
+    <string name="error_tls">The server\'s security certificate could not be verified. The connection was blocked for your safety.</string>
+    <string name="error_no_app_for_link">No app on this device can open this link.</string>
+    <string name="server_settings">Server Settings</string>
+    <string name="current_server">Current server: %1$s</string>
+    <string name="server_it_help">Use the HTTPS server address supplied by your company’s IT team.</string>
+    <string name="server_address">HTTPS server address</string>
+    <string name="test_server">Test connection</string>
+    <string name="save_server">Save</string>
+    <string name="restore_server">Restore default server</string>
+    <string name="switch_server">Switch server</string>
+    <string name="confirm_server">Confirm</string>
+    <string name="confirm_switch">Switch to %1$s? This will end any attendance or capture in progress. You will need to sign in again.</string>
+    <string name="confirm_restore">Remove the override and use the built-in default %1$s?</string>
+    <string name="invalid_server">Enter a valid HTTPS server address, with an optional port and no path, credentials, query or fragment.</string>
+    <string name="testing_server">Testing connection…</string>
+    <string name="server_test_ok">Connection verified. The server returned the expected attendance sign-in page.</string>
+    <string name="server_unexpected">The server returned an unexpected attendance response. Check the address with IT.</string>
+    <string name="server_save_failed">Could not save the server. The current server is still selected.</string>
+    <string name="server_restore_ready">Tap Save to remove the override and use the built-in default.</string>
+    <string name="server_already_default">The built-in default is already selected.</string>
+    <string name="webview_profile_unavailable">Server switching requires an Android System WebView that supports separate browsing profiles. Contact IT to update WebView.</string>
+</resources>
